@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-Hans">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,7 +7,14 @@
   <meta name="description" content="在 Hearthbound 里，定居者自己种田、放牧、建造家园。现已登陆 Google Play，支持九种语言，每个聚落的第一年都免费。">
   <link rel="canonical" href="https://minggamecn.github.io/hearthbound-site/zh/">
   <link rel="alternate" hreflang="en" href="https://minggamecn.github.io/hearthbound-site/">
-  <link rel="alternate" hreflang="zh-CN" href="https://minggamecn.github.io/hearthbound-site/zh/">
+  <link rel="alternate" hreflang="de" href="https://minggamecn.github.io/hearthbound-site/de/">
+  <link rel="alternate" hreflang="fr" href="https://minggamecn.github.io/hearthbound-site/fr/">
+  <link rel="alternate" hreflang="es" href="https://minggamecn.github.io/hearthbound-site/es/">
+  <link rel="alternate" hreflang="pt-BR" href="https://minggamecn.github.io/hearthbound-site/pt-br/">
+  <link rel="alternate" hreflang="ja" href="https://minggamecn.github.io/hearthbound-site/ja/">
+  <link rel="alternate" hreflang="ko" href="https://minggamecn.github.io/hearthbound-site/ko/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://minggamecn.github.io/hearthbound-site/zh/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://minggamecn.github.io/hearthbound-site/zh-hant/">
   <link rel="alternate" hreflang="x-default" href="https://minggamecn.github.io/hearthbound-site/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Hearthbound">
@@ -19,17 +26,31 @@
   <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
   <link rel="stylesheet" href="../styles.css">
+  <script src="../languages.js" defer></script>
 </head>
 <body class="home-page">
 <a class="skip-link" href="#main-content">跳到正文</a>
 
-<header class="site-header wrap">
+<header class="site-header wrap" id="top">
   <a class="brand" href="./" aria-current="page"><img src="../assets/icon-96.png" width="40" height="40" alt="">Hearthbound</a>
   <nav class="header-links" aria-label="主导航">
     <a href="#updates">更新预告</a>
     <a href="#play">游戏介绍</a>
     <a href="support/">帮助</a>
-    <a class="language" lang="en" href="../?lang=en">English</a>
+    <details class="languages">
+      <summary aria-label="语言 · 简体中文"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><span>简体中文</span></summary>
+      <div class="language-options">
+        <a lang="en" hreflang="en" href="../?lang=en">English</a>
+        <a lang="de" hreflang="de" href="../de/">Deutsch</a>
+        <a lang="fr" hreflang="fr" href="../fr/">Français</a>
+        <a lang="es" hreflang="es" href="../es/">Español</a>
+        <a lang="pt-BR" hreflang="pt-BR" href="../pt-br/">Português (Brasil)</a>
+        <a lang="ja" hreflang="ja" href="../ja/">日本語</a>
+        <a lang="ko" hreflang="ko" href="../ko/">한국어</a>
+        <a lang="zh-Hans" hreflang="zh-Hans" href="../zh/" aria-current="page">简体中文</a>
+        <a lang="zh-Hant" hreflang="zh-Hant" href="../zh-hant/">繁體中文</a>
+      </div>
+    </details>
   </nav>
 </header>
 
@@ -72,6 +93,7 @@
         <p class="eyebrow">现已登陆 Google Play</p>
         <h2 id="play-title">你定方向，他们想办法。</h2>
         <p>跟着 Wren 建起第一个聚落，或自己选择山谷和难度。手机上最多可以保存三个聚落，随时切换。</p>
+        <p class="preview-note">部分截图来自即将推出的 0.1.6 版本。</p>
       </div>
 
       <article class="feature">
@@ -88,8 +110,8 @@
 
       <article class="feature flip">
         <div class="feature-media pair">
-          <figure class="phone"><img src="../assets/shots/colony.webp" width="600" height="1298" loading="lazy" alt="白天的年轻聚落：大厅、工坊和厨房，旁边是道路和河。"><figcaption>白天</figcaption></figure>
-          <figure class="phone"><img src="../assets/shots/night.webp" width="600" height="1298" loading="lazy" alt="同一个聚落的夜晚，屋里亮着灯笼和炉火。"><figcaption>入夜</figcaption></figure>
+          <figure class="phone"><img src="../assets/shots/colony-zh.webp" width="600" height="1298" loading="lazy" alt="白天的聚落里，几条小路连着房屋和农田。"><figcaption>白天</figcaption></figure>
+          <figure class="phone"><img src="../assets/shots/night-zh.webp" width="600" height="1298" loading="lazy" alt="同一个聚落的夜晚，屋里亮着灯笼和炉火。"><figcaption>入夜</figcaption></figure>
         </div>
         <div class="feature-text">
           <p class="eyebrow">聚落的提议</p>
@@ -125,7 +147,7 @@
 
       <article class="feature">
         <div class="feature-media">
-          <figure class="phone"><img src="../assets/shots/raid.webp" width="600" height="1298" loading="lazy" alt="一圈木栅栏围着的聚落，刚刚打退一次袭击。"></figure>
+          <figure class="phone"><img src="../assets/shots/raid-zh.webp" width="600" height="1298" loading="lazy" alt="夜袭时，定居者守在聚落的木栅栏内。"></figure>
         </div>
         <div class="feature-text">
           <p class="eyebrow">威胁</p>
@@ -258,7 +280,7 @@
       <a href="support/">帮助与联系</a>
       <a href="privacy/">隐私政策</a>
       <a href="terms/">使用条款</a>
-      <a lang="en" href="../?lang=en">English</a>
+      <a href="#top">回到顶部 ↑</a>
     </nav>
   </div>
 </footer>

@@ -8,26 +8,35 @@ The game itself lives in the `sims` repository (Cocos Creator project). Its desi
 are the source of truth for anything the site says about the game: `docs/GDD.md`, and
 `docs/TRIAL.md` for the free year and the full game.
 
-| Route | Page |
-| --- | --- |
-| `/`, `/zh/` | Game overview, update preview, free year and Google Play download |
-| `/support/`, `/zh/support/` | Support: the free year, buying and restoring, refunds, saves, settings, contact |
-| `/privacy/`, `/zh/privacy/` | Privacy policy (the URL for Play Console) |
-| `/terms/`, `/zh/terms/` | Terms of use |
+## Languages and routes
 
-## Files
+Each language has a homepage, `support/`, `privacy/` and `terms/`. For example, French
+support lives at `/fr/support/` under the site root.
 
-```
-index.html          Homepage, English (sends Chinese-language browsers to zh/)
-zh/index.html       Homepage, 简体中文
-support/ privacy/ terms/           English pages (one index.html each)
-zh/support/ zh/privacy/ zh/terms/  Chinese pages
-styles.css          Shared stylesheet: dark wood homepage, parchment document pages (with a dark variant)
-404.html            Bilingual not-found page (GitHub serves it for any unknown URL)
-assets/             Images, all made from the game's own art (see below)
-tools/make-images.py  Makes assets/ from the game repository
-.nojekyll           Tells GitHub Pages to serve the files as they are
-```
+| Language | HTML language | Directory |
+| --- | --- | --- |
+| English | en | `/` |
+| Deutsch | de | `/de/` |
+| Français | fr | `/fr/` |
+| Español | es | `/es/` |
+| Português (Brasil) | pt-BR | `/pt-br/` |
+| 日本語 | ja | `/ja/` |
+| 한국어 | ko | `/ko/` |
+| 简体中文 | zh-Hans | `/zh/` |
+| 繁體中文 | zh-Hant | `/zh-hant/` |
+
+Only the root homepage runs `choose-language.js`. It uses the first supported browser
+language, falling back to English. Portuguese opens the Brazilian edition. Chinese uses
+the requested script, or Traditional for Taiwan, Hong Kong and Macao and Simplified
+elsewhere. A query such as `?lang=fr` takes priority. English homepage links use `?lang=en`
+to prevent another redirect. Direct links to support, privacy and terms stay in the
+requested language.
+
+The header menu links to the same page in each language. `languages.js` carries over
+the section fragment, closes the menu on Escape and handles clicks outside it. The links
+also work without JavaScript. Language selection requires no cookies or browser storage.
+`styles.css` is shared across all pages. GitHub Pages uses `404.html` for unknown URLs
+and `.nojekyll` to serve the files directly.
 
 ## Images
 
@@ -35,10 +44,12 @@ Everything in `assets/` comes from the game repository:
 
 - `hero.webp`, `og-image.jpg`: `store/art/store_feature_graphic.png`.
 - `icon-*.png`, `apple-touch-icon.png`, `favicon-32.png`: `store/art/app_icon.png`.
-- `shots/*.webp`: smoke-test screenshots (`build/smoke/*-iphone-390x844-*.png`), 600 px wide.
-  The `-zh` shots are the Chinese build's; the homestead and defence shots exist only in English.
-- `shots/autumn*.webp`, `shots/winter*.webp`: the store colony (`tools/store/colony.ts` in the game) in autumn
-  and winter, captured by `tools/season-shots.mjs` with the game's `?season=` preview into the game's `build/site/`.
+- `shots/*.webp` contains 600 px wide screenshots with a suffix matching the language
+  directory (no suffix for English). The settler, lesson, region and chronicle views come
+  from `build/smoke/*-iphone-390x844-*.png`, along with the English homestead and raid.
+  `tools/season-shots.mjs` captures the other map views in `build/site/` with the game's
+  web build, store saves and season preview. To refresh a subset of these captures, set
+  `HB_LANGS` to e.g. `fr,zh-Hans` and `HB_SHOTS` to e.g. `colony,night`.
 - `settlers/settler-NN.webp`: the first (content) frame of `por_settler_NN`.
 - `art/*.webp`: the `ill_biome_*`, `ill_event_*` and `ill_chronicle_*` banners.
 
@@ -54,32 +65,32 @@ It overwrites `assets/` with the same file names, so the pages pick the new imag
 
 ## Editing
 
-Every page exists once per language: edit the English file and its `zh/` counterpart together,
-and keep each page's `<link rel="alternate" hreflang=…>` pair pointing at the other. The header,
-navigation and footer are repeated in every file.
+Update all nine versions of a page together, including navigation, page metadata and
+image descriptions. Keep the same section IDs for deep links. Each page needs a canonical
+URL, alternate links for all nine languages and an `x-default` link to the English page.
 
-- Settler names stay in Latin letters in Chinese too, as in the game (names are identity).
+- Follow the game's `assets/resources/i18n/<language>.json` catalog for controls and terms.
+  Keep settler names in Latin letters as in the game.
 - Game terms in Chinese follow the game's catalog (`assets/resources/i18n/zh-Hans.json`):
   聚落, 方针, 提议, 教训, 阅历, 贤者, 远景, 开拓者, 传家宝, 传承堂, 编年史, 解锁完整版, 指派.
 - Links between pages are relative, so the site works under the repository path and under a
   custom domain. `404.html` is the exception: GitHub serves it from any URL, so it uses absolute
   `/hearthbound-site/` paths.
-- The English homepage has a three-line script that sends Chinese-language browsers to `zh/`.
-  English links back to the homepage carry `?lang=en`, which the script honours.
-
-The support address `wdswmz@gmail.com` and the operator name (Ming Zhu) appear in the
-privacy, terms and support pages of both languages. Search for them when either changes; they
-must match the developer name and contact email in Play Console.
+- Keep the support address `wdswmz@gmail.com` and operator name Ming Zhu consistent with
+  the Play Console listing throughout the support pages, privacy policies and terms.
 
 ### Google Play and game updates
 
-Both homepages link to [Hearthbound on Google Play](https://play.google.com/store/apps/details?id=com.mz.htbd) from the hero and the free-year section. Both support pages use the same listing for updates.
+Each homepage links to [Hearthbound on Google Play](https://play.google.com/store/apps/details?id=com.mz.htbd)
+from the hero and free-year sections. Support pages use the same listing for updates.
 
-Check the public release notes against `../sims/CHANGELOG.md` before changing the live features. The `#updates` section on each homepage previews the next build. When it reaches players, update both headings and move any new controls into the support pages.
+Check the public release notes against `../sims/CHANGELOG.md` before changing live features.
+Each homepage previews the next build in `#updates`. When it reaches players, update those
+headings, remove any obsolete screenshot preview notes and add new controls to support.
 
 ### When the policies change
 
-Update "Last updated" / "更新日期" in both languages. Move the effective date only when the change
+Update the last updated date in all nine languages. Move the effective date only when the change
 alters what readers agree to. The privacy policy promises that the game sends nothing off the
 phone except through Google Play Billing: any feature that changes that (analytics, cloud saves,
 crash reporting, ads) needs the policy updated before that version ships, and the Play Console
@@ -94,8 +105,16 @@ cd ..
 python -m http.server 3000     # http://localhost:3000/hearthbound-site/
 ```
 
-Check both languages, the language switches, a narrow phone width and a desktop width, and
-the 404 page under `/hearthbound-site/`.
+Run the browser checks from the site root with Node 22, Chrome and the game's installed
+`playwright-core` dependency. They start their own local server.
+
+```sh
+node tools/check-languages.mjs
+```
+
+The checks cover all pages, assets, links, locale routing, menu interaction and mobile
+and desktop widths. Set `HB_GAME` for a different game checkout, `HB_BROWSER` for the
+Chrome executable and `HB_SCREENSHOTS` to save homepage previews in a directory.
 
 ## Deploy
 

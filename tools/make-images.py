@@ -46,19 +46,18 @@ save_webp(icon.resize((256, 256), Image.LANCZOS), OUT / "icon-256.webp", 88)
 SHOTS = {
     "colony": "homestead-iphone-390x844-1-rooms.png",
     "night": "homestead-iphone-390x844-1n-night.png",
-    "settler": "en-iphone-390x844-3-settler.png",
-    "lesson": "en-iphone-390x844-0-card.png",
     "raid": "defences-iphone-390x844-2-raid.png",
-    "region": "en-iphone-390x844-8-region.png",
-    "chronicle": "en-iphone-390x844-13-chronicle.png",
-    "settler-zh": "zh-iphone-390x844-3-settler.png",
-    "lesson-zh": "zh-iphone-390x844-0-card.png",
-    "region-zh": "zh-iphone-390x844-8-region.png",
-    "chronicle-zh": "zh-iphone-390x844-13-chronicle.png",
 }
-# The seasons, from tools/season-shots.mjs (same size).
-for key in ("autumn", "winter", "autumn-zh", "winter-zh"):
-    SHOTS[key] = SIMS / "build/site" / f"{key}.png"
+for lang in ("en", "de", "fr", "es", "pt-BR", "ja", "ko", "zh", "zh-Hant"):
+    suffix = "" if lang == "en" else f"-{lang.lower()}"
+    for name, scene in (("settler", "3-settler"), ("lesson", "0-card"),
+                        ("region", "8-region"), ("chronicle", "13-chronicle")):
+        SHOTS[name + suffix] = f"{lang}-iphone-390x844-{scene}.png"
+    # Localized map views from tools/season-shots.mjs.
+    for name in ("colony", "night", "raid", "autumn", "winter"):
+        key = name + suffix
+        if key not in SHOTS:
+            SHOTS[key] = SIMS / "build/site" / f"{key}.png"
 for key, file in SHOTS.items():
     img = Image.open(SMOKE / file).convert("RGB")
     w = 600
