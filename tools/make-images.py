@@ -65,7 +65,7 @@ for key, file in SHOTS.items():
     save_webp(img.resize((w, round(img.height * w / img.width)), Image.LANCZOS), OUT / "shots" / f"{key}.webp", 80)
 
 # Portraits: the first (content) frame of each sheet.
-for n in ("01", "03", "04", "05", "08", "09", "11", "16"):
+for n in ("01", "03", "04", "05", "08", "09", "11", "16", "31", "34", "36", "42"):
     sheet = Image.open(find(f"por_settler_{n}.png")).convert("RGBA")
     side = sheet.height
     frame = sheet.crop((0, 0, side, side)).resize((192, 192), Image.LANCZOS)

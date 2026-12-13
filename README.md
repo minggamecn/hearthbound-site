@@ -10,7 +10,7 @@ are the source of truth for anything the site says about the game: `docs/GDD.md`
 
 | Route | Page |
 | --- | --- |
-| `/`, `/zh/` | Homepage: the game, its settlers, valleys and events, and the price |
+| `/`, `/zh/` | Game overview, update preview, free year and Google Play download |
 | `/support/`, `/zh/support/` | Support: the free year, buying and restoring, refunds, saves, settings, contact |
 | `/privacy/`, `/zh/privacy/` | Privacy policy (the URL for Play Console) |
 | `/terms/`, `/zh/terms/` | Terms of use |
@@ -60,29 +60,22 @@ navigation and footer are repeated in every file.
 
 - Settler names stay in Latin letters in Chinese too, as in the game (names are identity).
 - Game terms in Chinese follow the game's catalog (`assets/resources/i18n/zh-Hans.json`):
-  聚落, 方针, 提议, 教训, 阅历, 贤者, 宪章, 开拓者, 传家宝, 传承堂, 编年史, 解锁完整版, 指派.
+  聚落, 方针, 提议, 教训, 阅历, 贤者, 远景, 开拓者, 传家宝, 传承堂, 编年史, 解锁完整版, 指派.
 - Links between pages are relative, so the site works under the repository path and under a
   custom domain. `404.html` is the exception: GitHub serves it from any URL, so it uses absolute
   `/hearthbound-site/` paths.
 - The English homepage has a three-line script that sends Chinese-language browsers to `zh/`.
   English links back to the homepage carry `?lang=en`, which the script honours.
 
-The support address `ming.life@foxmail.com` and the operator name (Ming Zhu) appear in the
+The support address `wdswmz@gmail.com` and the operator name (Ming Zhu) appear in the
 privacy, terms and support pages of both languages. Search for them when either changes; they
 must match the developer name and contact email in Play Console.
 
-### When the game launches
+### Google Play and game updates
 
-The homepage shows a "Coming soon to Google Play" badge (a plain `<span>`, not a link). When the
-listing is public, turn it into a link in both homepages:
+Both homepages link to [Hearthbound on Google Play](https://play.google.com/store/apps/details?id=com.mz.htbd) from the hero and the free-year section. Both support pages use the same listing for updates.
 
-```html
-<a class="store-badge" href="https://play.google.com/store/apps/details?id=com.mz.htbd">
-  <span><small>Get it on</small><strong>Google Play</strong></span></a>
-```
-
-(Chinese: `<small>前往</small>`.) Google's official badge artwork may be used instead, under
-Google's brand guidelines.
+Check the public release notes against `../sims/CHANGELOG.md` before changing the live features. The `#updates` section on each homepage previews the next build. When it reaches players, update both headings and move any new controls into the support pages.
 
 ### When the policies change
 
