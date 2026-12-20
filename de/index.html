@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hearthbound · Eine Aufbausimulation für Android</title>
-  <meta name="description" content="Eine Aufbausimulation, in der die Siedler selbst entscheiden. Spiele das erste Jahr jeder Siedlung kostenlos.">
+  <title>Hearthbound · Eine Aufbausimulation für iOS und Android</title>
+  <meta name="description" content="In Hearthbound entscheiden 42 Siedler selbst, was sie tun. Jetzt im App Store und bei Google Play. Das erste Jahr jeder Siedlung ist gratis.">
   <link rel="canonical" href="https://minggamecn.github.io/hearthbound-site/de/">
   <link rel="alternate" hreflang="en" href="https://minggamecn.github.io/hearthbound-site/">
   <link rel="alternate" hreflang="de" href="https://minggamecn.github.io/hearthbound-site/de/">
@@ -18,7 +18,7 @@
   <link rel="alternate" hreflang="x-default" href="https://minggamecn.github.io/hearthbound-site/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Hearthbound">
-  <meta property="og:description" content="Eine Aufbausimulation, in der die Siedler selbst entscheiden. Spiele das erste Jahr jeder Siedlung kostenlos.">
+  <meta property="og:description" content="In Hearthbound entscheiden 42 Siedler selbst, was sie tun. Jetzt im App Store und bei Google Play. Das erste Jahr jeder Siedlung ist gratis.">
   <meta property="og:url" content="https://minggamecn.github.io/hearthbound-site/de/">
   <meta property="og:image" content="https://minggamecn.github.io/hearthbound-site/assets/og-image.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -60,11 +60,12 @@
       <img src="../assets/hero.webp" width="1024" height="500" fetchpriority="high" alt="Grünes Tal im Abendlicht mit Hütten, Mühle, Steinbrücke und Laterne.">
     </figure>
     <div class="hero-copy">
-      <p class="eyebrow">Eine Aufbausimulation für Android</p>
+      <p class="eyebrow">Eine Aufbausimulation für iOS und Android</p>
       <h1 id="hero-title">Siedler mit eigenem Kopf.</h1>
       <p class="intro">Hilf einer Handvoll Überlebender, in einem wilden Tal heimisch zu werden. Sie bestellen Felder, bauen, streiten und verlieben sich. Du setzt die Ziele und greifst ein, wenn es darauf ankommt.</p>
       <div class="cta-row">
-        <a class="button store-link" href="https://play.google.com/store/apps/details?id=com.mz.htbd"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Bei Google Play laden</a>
+        <a class="button store-link" href="https://apps.apple.com/us/app/hearthbound-colony-sim/id6846942795" aria-label="Im App Store laden"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>App Store</a>
+        <a class="button store-link" href="https://play.google.com/store/apps/details?id=com.mz.htbd" aria-label="Bei Google Play laden"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Google Play</a>
         <a class="quiet-link" href="#price">Erstes Jahr gratis</a>
       </div>
       <p class="hero-note">Mit einer Hand spielbar · Offline · Ohne Werbung</p>
@@ -73,11 +74,19 @@
 
   <section id="updates" class="updates wrap" aria-labelledby="updates-title">
     <div class="update-copy">
-      <p class="eyebrow">Vorschau auf 0.1.6</p>
+      <p class="eyebrow">iOS 1.0 · Android 0.1.7</p>
       <h2 id="updates-title">12 neue Gesichter im Tal</h2>
       <p>Alle 42 Siedler haben einen eigenen Wunsch. Alma möchte sich etwa mit ihrer Mutter Wren versöhnen. Im Profil siehst du ihre Fortschritte. Erfüllt sich ein Wunsch, hebt das eine Woche lang die Stimmung und bringt einen Eintrag in der Chronik.</p>
       <p>Alle acht Fertigkeiten wachsen durch Übung. Erfahrene Nachbarn helfen beim Lernen. In den Pausen teilen Freunde ihr Essen, geben Tipps und spenden Trost. Unter „Bande“ siehst du, was sie zuletzt zusammen erlebt haben.</p>
-      <p>Tippe auf das Ziel unter dem Datum, um den nächsten Schritt zu sehen. Nach einem Sieg mit „Stadt“ oder „Leuchtturm“ kannst du weiterspielen und das Ende unter „Ziel“ erneut ansehen.</p>
+      <p>Tippe auf das Ziel unter dem Datum, um eine Schlafkammer zu planen oder zu sehen, wie viele Tage dein Wintervorrat reicht. Unter „Forschen“ kannst du eine Studierstube planen und siehst, ob der Bau schon läuft.</p>
+      <p>Nach einem Sieg mit „Stadt“ oder „Leuchtturm“ kannst du weiterspielen und das Ende unter „Ziel“ erneut ansehen.</p>
+      <details>
+        <summary>Änderungen an Anzeige und Kauf</summary>
+        <ul>
+          <li>Auch lange Beschriftungen passen neben die Symbole. Stimmungsänderungen erscheinen mit höchstens einer Nachkommastelle.</li>
+          <li>Solange ein Kauf aussteht, siehst du den Status anstelle der Kauftaste.</li>
+        </ul>
+      </details>
     </div>
     <ul class="settler-grid newcomers" aria-label="Vier Neuankömmlinge und ihre Wünsche">
       <li class="settler"><img src="../assets/settlers/settler-31.webp" width="192" height="192" loading="lazy" alt=""><h3>Aldric</h3><p>Ein Rathaus bauen, das mich überdauert</p></li>
@@ -90,10 +99,9 @@
   <section id="play" class="section section-alt" aria-labelledby="play-title">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">Jetzt bei Google Play</p>
+        <p class="eyebrow">Jetzt für iPhone, iPad und Android</p>
         <h2 id="play-title">Du setzt die Ziele. Sie machen die Pläne.</h2>
-        <p>Starte mit Wren und ihrer Einführung oder wähle Tal und Schwierigkeitsgrad selbst. Du kannst auf deinem Handy jederzeit zwischen bis zu drei Siedlungen wechseln.</p>
-        <p class="preview-note">Einige Bilder zeigen bereits die kommende Version 0.1.6.</p>
+        <p>Starte mit Wren und ihrer Einführung oder wähle Tal und Schwierigkeitsgrad selbst. Du kannst auf deinem Gerät jederzeit zwischen bis zu drei Siedlungen wechseln.</p>
       </div>
 
       <article class="feature">
@@ -227,7 +235,7 @@
   <section class="section" aria-labelledby="events-title">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">60 Ereignisse</p>
+        <p class="eyebrow">70 Ereignisse</p>
         <h2 id="events-title">Das Tal hat eigene Pläne.</h2>
         <p>Wähle „Sanft“, „Stetig“ oder „Rau“. Heute erreicht ein Händler das Tal, morgen ein Schneesturm. Entscheide selbst oder lass die Siedler antworten.</p>
       </div>
@@ -250,11 +258,12 @@
         <p>Sommer, Herbst und der erste Winter dauern bei normalem Tempo etwa drei Stunden. Bei Frühlingsbeginn genügt ein Kauf, um diese und alle künftigen Siedlungen weiterzuspielen.</p>
       </div>
       <div class="price-panel">
-        <div class="price-item"><h3>Einmal kaufen</h3><p>Das volle Spiel gibt es bei Google Play. Es gibt kein Abo, keine Energielimits und keine Beutekisten.</p></div>
+        <div class="price-item"><h3>Einmal kaufen</h3><p>Das volle Spiel gibt es im App Store und bei Google Play. Es gibt kein Abo, keine Energielimits und keine Beutekisten.</p></div>
         <div class="price-item"><h3>Keine weiteren Käufe</h3><p>Du schaltest den Rest des Spiels frei. Tempo, Rohstoffe oder Schutz kannst du nicht kaufen.</p></div>
-        <div class="price-item"><h3>Ohne Werbung und Konto</h3><p>Das Spiel läuft offline und erhebt keine personenbezogenen Daten. Deine Siedlungen bleiben auf deinem Handy.</p></div>
+        <div class="price-item"><h3>Ohne Werbung und Konto</h3><p>Das Spiel läuft offline und erhebt keine personenbezogenen Daten. Deine Siedlungen bleiben auf deinem Gerät.</p></div>
       </div>
       <ul class="facts" aria-label="Auf einen Blick">
+        <li>Ab iOS / iPadOS 15</li>
         <li>Ab Android 7.0</li>
         <li>Hochformat, einhändig</li>
         <li><a href="support/#settings">Neun Sprachen</a></li>
@@ -263,7 +272,8 @@
         <li>Akku sparen</li>
       </ul>
       <div class="cta-row">
-        <a class="button store-link" href="https://play.google.com/store/apps/details?id=com.mz.htbd"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Bei Google Play laden</a>
+        <a class="button store-link" href="https://apps.apple.com/us/app/hearthbound-colony-sim/id6846942795" aria-label="Im App Store laden"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>App Store</a>
+        <a class="button store-link" href="https://play.google.com/store/apps/details?id=com.mz.htbd" aria-label="Bei Google Play laden"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Google Play</a>
         <a class="quiet-link" href="support/#guide">Deine erste Siedlung</a>
       </div>
     </div>

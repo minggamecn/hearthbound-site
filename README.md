@@ -76,25 +76,26 @@ URL, alternate links for all nine languages and an `x-default` link to the Engli
 - Links between pages are relative, so the site works under the repository path and under a
   custom domain. `404.html` is the exception: GitHub serves it from any URL, so it uses absolute
   `/hearthbound-site/` paths.
-- Keep the support address `wdswmz@gmail.com` and operator name Ming Zhu consistent with
-  the Play Console listing throughout the support pages, privacy policies and terms.
+- Keep the support address `wdswmz@gmail.com` and operator name Ming Zhu consistent across
+  the store listings, support pages, privacy policies and terms.
 
-### Google Play and game updates
+### Store links and game updates
 
-Each homepage links to [Hearthbound on Google Play](https://play.google.com/store/apps/details?id=com.mz.htbd)
-from the hero and free-year sections. Support pages use the same listing for updates.
+Each homepage links to the [App Store](https://apps.apple.com/us/app/hearthbound-colony-sim/id6846942795)
+and [Google Play](https://play.google.com/store/apps/details?id=com.mz.htbd) from the hero
+and free-year sections. Support pages use the same listings for updates.
 
-Check the public release notes against `../sims/CHANGELOG.md` before changing live features.
-Each homepage previews the next build in `#updates`. When it reaches players, update those
-headings, remove any obsolete screenshot preview notes and add new controls to support.
+Check the public versions separately. Apple and Google use different version numbers.
+Compare the listings with `../sims/CHANGELOG.md`, `../sims/store/app-store/` and the game
+data before updating `#updates` in each language. Add any new controls to support and
+refresh the release checks in `tools/check-languages.mjs`.
 
 ### When the policies change
 
 Update the last updated date in all nine languages. Move the effective date only when the change
-alters what readers agree to. The privacy policy promises that the game sends nothing off the
-phone except through Google Play Billing: any feature that changes that (analytics, cloud saves,
-crash reporting, ads) needs the policy updated before that version ships, and the Play Console
-Data safety form with it.
+alters what readers agree to. The game uses StoreKit on Apple devices and Google Play Billing
+on Android. If a feature changes how the game handles data, update the policy and the
+relevant App Store privacy and Google Play Data safety disclosures before shipping.
 
 ## Preview
 
@@ -112,8 +113,9 @@ Run the browser checks from the site root with Node 22, Chrome and the game's in
 node tools/check-languages.mjs
 ```
 
-The checks cover all pages, assets, links, locale routing, menu interaction and mobile
-and desktop widths. Set `HB_GAME` for a different game checkout, `HB_BROWSER` for the
+The checks cover all pages, assets, links, both stores, localized restore instructions,
+locale routing, menu interaction and mobile and desktop widths. Set `HB_GAME` for a
+different game checkout, `HB_BROWSER` for the
 Chrome executable and `HB_SCREENSHOTS` to save homepage previews in a directory.
 
 ## Deploy
@@ -121,9 +123,10 @@ Chrome executable and `HB_SCREENSHOTS` to save homepage previews in a directory.
 GitHub Pages serves the `main` branch root (**Settings → Pages → Source: Deploy from a branch**,
 branch `main`, folder `/`). Every push is live within about a minute.
 
-Play Console URLs:
+Store listing URLs
 
 - Privacy policy: `https://minggamecn.github.io/hearthbound-site/privacy/`
+- Support: `https://minggamecn.github.io/hearthbound-site/support/`
 - Website (store listing contact details): `https://minggamecn.github.io/hearthbound-site/`
 
 To use a custom domain, add a `CNAME` file, update the canonical, alternate and `og:` URLs at the

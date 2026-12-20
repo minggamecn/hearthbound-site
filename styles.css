@@ -180,6 +180,12 @@ a { color: inherit; text-underline-offset: 0.18em; }
 }
 .home-page a:hover { color: var(--amber-bright); }
 .home-page .eyebrow { color: var(--amber); }
+.hero .eyebrow, .updates .eyebrow, #play .section-head .eyebrow {
+  text-transform: none;
+  font-size: 0.95rem;
+  letter-spacing: 0.045em;
+  text-wrap: balance;
+}
 
 .home-page .site-header { position: relative; z-index: 2; }
 
@@ -204,9 +210,15 @@ a { color: inherit; text-underline-offset: 0.18em; }
 .hero-copy h1 { color: var(--cream); }
 .hero-copy .intro { font-size: clamp(1.1rem, 2.2vw, 1.3rem); color: var(--cream-dim); max-width: 640px; margin-left: auto; margin-right: auto; }
 
-.cta-row { display: flex; flex-wrap: wrap; gap: 12px 16px; justify-content: center; align-items: center; margin-top: 28px; }
+.cta-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 10.5rem));
+  gap: 12px;
+  justify-content: center;
+  margin-top: 28px;
+}
 
-.button.store-link { display: inline-flex; align-items: center; gap: 9px; max-width: 100%; line-height: 1.4; text-align: center; }
+.button.store-link { display: flex; align-items: center; justify-content: center; gap: 7px; padding-inline: 8px; line-height: 1.4; text-align: center; }
 .store-link svg { flex: none; }
 
 .button {
@@ -220,7 +232,7 @@ a { color: inherit; text-underline-offset: 0.18em; }
   box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.2), 0 4px 12px rgba(0, 0, 0, 0.25);
 }
 .home-page a.button:hover { color: var(--wood-950); filter: brightness(1.06); }
-.quiet-link { color: var(--cream-dim); font-weight: 600; }
+.quiet-link { grid-column: 1 / -1; justify-self: center; color: var(--cream-dim); font-weight: 600; }
 
 .hero-note { margin: 18px 0 0; font-size: 0.95rem; color: var(--cream-faint); }
 
@@ -247,7 +259,7 @@ a { color: inherit; text-underline-offset: 0.18em; }
   .hero:lang(de) h1, .hero:lang(fr) h1 { font-size: min(4vw, 2.8rem); }
   .hero-copy .intro { margin-left: 0; font-size: 1.1rem; color: var(--cream); }
   .hero .cta-row { justify-content: start; margin-top: 24px; }
-  .hero .quiet-link { color: var(--cream); font-size: 0.94rem; }
+  .hero .quiet-link { justify-self: start; color: var(--cream); font-size: 0.94rem; }
   .hero-note { color: var(--cream-dim); }
 }
 
@@ -260,6 +272,15 @@ a { color: inherit; text-underline-offset: 0.18em; }
 }
 .update-copy p:not(.eyebrow) { color: var(--cream-dim); }
 .update-copy p:last-child { margin-bottom: 0; }
+.update-copy summary {
+  color: var(--amber-bright);
+  font-weight: 600;
+  cursor: pointer;
+  padding-block: 8px;
+}
+.update-copy summary:hover { text-decoration: underline; }
+.update-copy ul { margin: 0.4em 0 0; padding-left: 1.25em; color: var(--cream-dim); }
+.update-copy li + li { margin-top: 0.45em; }
 .settler-grid.newcomers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .newcomers .settler img { border-color: var(--amber-deep); }
 .newcomers .settler p { max-width: 20ch; margin-inline: auto; text-wrap: balance; }
@@ -269,7 +290,6 @@ a { color: inherit; text-underline-offset: 0.18em; }
 .section-head { max-width: 720px; margin-bottom: clamp(32px, 5vw, 56px); }
 .section-head.center { margin-left: auto; margin-right: auto; text-align: center; }
 .section-head p { color: var(--cream-dim); font-size: 1.1rem; }
-.section-head .preview-note { font-size: 0.92rem; margin-top: 0.6rem; }
 
 /* Feature rows: phone screenshot beside text, alternating sides on wide screens. */
 .feature {
@@ -536,6 +556,8 @@ a { color: inherit; text-underline-offset: 0.18em; }
 }
 
 @media (max-width: 374px) {
+  .button.store-link { gap: 4px; padding-inline: 5px; }
+  .store-link svg { width: 17px; }
   .hero-copy h1 { font-size: 1.85rem; }
   .hero-copy .intro { font-size: 1rem; }
   .hero .cta-row { margin-top: 18px; }

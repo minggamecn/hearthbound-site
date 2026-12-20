@@ -1,6 +1,6 @@
 // Run from the site with Node 22 and the sibling game's Playwright installation.
 import assert from 'node:assert/strict';
-import { createReadStream, existsSync, mkdirSync } from 'node:fs';
+import { createReadStream, existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { extname, join, resolve, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -12,7 +12,10 @@ const locales = { en: '', de: 'de/', fr: 'fr/', es: 'es/', 'pt-BR': 'pt-br/', ja
 const pages = ['', 'support/', 'privacy/', 'terms/'];
 const base = '/hearthbound-site/';
 const production = 'https://minggamecn.github.io' + base;
-const store = 'https://play.google.com/store/apps/details?id=com.mz.htbd';
+const stores = [
+  'https://apps.apple.com/us/app/hearthbound-colony-sim/id6846942795',
+  'https://play.google.com/store/apps/details?id=com.mz.htbd'
+];
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg' };
 const errors = [];
 const server = createServer((req, res) => {
@@ -51,6 +54,10 @@ async function checkPages(browser, site) {
         choices: select('.languages a').map(el => [el.lang, el.href]),
         current: select('.languages a[aria-current]').map(el => el.lang),
         links: [...document.links].map(el => el.href),
+        downloads: select('.hero, #price').map(section => [...section.querySelectorAll('.store-link')].map(a => a.href)),
+        descriptions: select('meta[name=description], meta[property="og:description"]').map(el => el.content),
+        guide: document.querySelector('#guide')?.textContent,
+        restore: document.querySelector('#restore')?.textContent,
         shots: select('img[src*="assets/shots/"]').map(el => el.src.split('/').pop()),
         dates: select('.policy-date time').map(el => el.dateTime),
         text: document.body.textContent
@@ -69,27 +76,61 @@ async function checkPages(browser, site) {
       assert.deepEqual(info.current, [lang]);
       assert.deepEqual(info.alternate, [...entries, ['x-default', '']].map(([l, d]) => [l, production + d + page]));
       assert.deepEqual(info.choices, entries.map(([l, d]) => [l, site + d + page + (l === 'en' && !page ? '?lang=en' : '')]));
-      assert.equal(info.links.filter(href => href === store).length, !page ? 2 : page === 'support/' ? 1 : 0, url);
+      for (const store of stores) {
+        assert.equal(info.links.filter(href => href === store).length, !page ? 2 : page === 'support/' ? 1 : 0, url);
+      }
       if (!page) {
-        assert(info.text.includes('0.1.6') && info.text.includes('42'), url);
+        assert.deepEqual(info.downloads, [stores, stores], url);
+        assert.equal(info.descriptions.length, 2, url);
+        for (const description of info.descriptions) {
+          assert(description.includes('App Store') && description.includes('Google Play'), url);
+        }
+        for (const fact of ['iOS 1.0', 'Android 0.1.7', '42', '70', 'iPadOS 15', 'Android 7.0']) assert(info.text.includes(fact), url);
+        assert.equal(await tab.locator('.preview-note').count(), 0, url);
         const suffix = dir ? '-' + dir.slice(0, -1) : '';
         const scenes = ['settler', 'colony', 'night', 'lesson', 'autumn', 'winter', 'raid', 'region', 'chronicle'];
         assert.deepEqual(info.shots, scenes.map(scene => scene + suffix + '.webp'), url);
       } else {
         assert(info.links.some(href => href.startsWith('mailto:wdswmz@gmail.com')), url);
-        if (page !== 'support/') assert.deepEqual(info.dates, ['2026-11-09', '2026-12-13']);
+        if (page === 'support/') {
+          const catalog = JSON.parse(readFileSync(join(game, 'assets/resources/i18n', lang + '.json'), 'utf8'));
+          assert(info.restore.includes(catalog['trial.restore']), url);
+          for (const key of ['path.roof.title', 'path.food.title', 'bar.research', 'ties.title']) {
+            assert(info.guide.includes(catalog[key]), url + ' ' + key);
+          }
+          assert(info.links.includes('https://reportaproblem.apple.com/'), url);
+        } else {
+          assert.deepEqual(info.dates, ['2026-11-09', '2026-12-20']);
+          assert(info.text.includes('App Store') && info.text.includes('Google Play'), url);
+        }
       }
     }
     for (const width of page ? [320, 768, 1280] : [320, 360, 390, 740, 741, 960, 1440]) {
       const height = width < 741 ? 720 : 990;
       await tab.setViewportSize({ width, height });
       if (await tab.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)) errors.push('Overflow ' + width + ' ' + url);
+      if (!page) {
+        const rowsFit = await tab.locator('.cta-row').evaluateAll(rows => rows.length === 2 && rows.every(row => {
+          const [apple, play] = [...row.querySelectorAll('.store-link')].map(link => link.getBoundingClientRect());
+          return apple.top === play.top && apple.right < play.left &&
+            [apple, play].every(rect => rect.height >= 44 && rect.height < 60);
+        }));
+        assert(rowsFit, 'Store links at ' + width + ' ' + url);
+      }
       if (process.env.HB_SCREENSHOTS && !page && [390, 1440].includes(width)) {
         await tab.screenshot({ path: join(process.env.HB_SCREENSHOTS, lang + '-' + width + '.png') });
       }
     }
     if (page !== '404.html') {
       await tab.setViewportSize({ width: 320, height: 568 });
+      if (!page) {
+        const notes = tab.locator('#updates details');
+        await notes.locator('summary').click();
+        assert(await notes.locator('ul').isVisible(), url);
+        assert(await tab.evaluate(() => document.documentElement.scrollWidth <= innerWidth), url);
+        await notes.locator('summary').click();
+        await tab.evaluate(() => window.scrollTo(0, 0));
+      }
       const summary = tab.locator('.languages summary');
       await summary.click();
       const menu = await tab.locator('.language-options').boundingBox();
