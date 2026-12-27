@@ -12,8 +12,8 @@ const locales = { en: '', de: 'de/', fr: 'fr/', es: 'es/', 'pt-BR': 'pt-br/', ja
 const pages = ['', 'support/', 'privacy/', 'terms/'];
 const base = '/hearthbound-site/';
 const production = 'https://minggamecn.github.io' + base;
-const stores = [
-  'https://apps.apple.com/us/app/hearthbound-colony-sim/id6846942795',
+const storesFor = lang => [
+  `https://apps.apple.com/${lang === 'zh-Hant' ? 'tw' : 'us'}/app/hearthbound-colony-sim/id6846942795`,
   'https://play.google.com/store/apps/details?id=com.mz.htbd'
 ];
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg' };
@@ -76,6 +76,7 @@ async function checkPages(browser, site) {
       assert.deepEqual(info.current, [lang]);
       assert.deepEqual(info.alternate, [...entries, ['x-default', '']].map(([l, d]) => [l, production + d + page]));
       assert.deepEqual(info.choices, entries.map(([l, d]) => [l, site + d + page + (l === 'en' && !page ? '?lang=en' : '')]));
+      const stores = storesFor(lang);
       for (const store of stores) {
         assert.equal(info.links.filter(href => href === store).length, !page ? 2 : page === 'support/' ? 1 : 0, url);
       }
