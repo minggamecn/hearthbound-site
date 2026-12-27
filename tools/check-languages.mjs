@@ -12,8 +12,10 @@ const locales = { en: '', de: 'de/', fr: 'fr/', es: 'es/', 'pt-BR': 'pt-br/', ja
 const pages = ['', 'support/', 'privacy/', 'terms/'];
 const base = '/hearthbound-site/';
 const production = 'https://minggamecn.github.io' + base;
+// The App Store country each language links to. The game isn't in mainland China's store, so zh-Hans uses the US one.
+const STOREFRONTS = { en: 'us', de: 'de', fr: 'fr', es: 'mx', 'pt-BR': 'br', ja: 'jp', ko: 'kr', 'zh-Hans': 'us', 'zh-Hant': 'tw' };
 const storesFor = lang => [
-  `https://apps.apple.com/${lang === 'zh-Hant' ? 'tw' : 'us'}/app/hearthbound-colony-sim/id6846942795`,
+  `https://apps.apple.com/${STOREFRONTS[lang]}/app/hearthbound-colony-sim/id6846942795`,
   'https://play.google.com/store/apps/details?id=com.mz.htbd'
 ];
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg' };

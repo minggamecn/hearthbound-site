@@ -84,7 +84,9 @@ URL, alternate links for all nine languages and an `x-default` link to the Engli
 Each homepage links to the [App Store](https://apps.apple.com/us/app/hearthbound-colony-sim/id6846942795)
 and [Google Play](https://play.google.com/store/apps/details?id=com.mz.htbd) from the hero
 and free-year sections. Support pages use the same listings for updates.
-Traditional Chinese pages link to the Taiwan App Store (`/tw/`), the others to the US one.
+Each language links to its own country's App Store: `us`, `de`, `fr`, `mx` (the game's Spanish is Latin
+American), `br`, `jp`, `kr` and `tw`. Simplified Chinese uses `us`, because the game isn't in mainland
+China's store. The list is `STOREFRONTS` in `tools/check-languages.mjs`.
 
 Check the public versions separately. Apple and Google use different version numbers.
 Compare the listings with `../sims/CHANGELOG.md`, `../sims/store/app-store/` and the game
