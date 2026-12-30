@@ -60,6 +60,8 @@ async function checkPages(browser, site) {
         descriptions: select('meta[name=description], meta[property="og:description"]').map(el => el.content),
         guide: document.querySelector('#guide')?.textContent,
         restore: document.querySelector('#restore')?.textContent,
+        dogs: document.querySelector('#dogs')?.textContent,
+        saves: document.querySelector('#saves')?.textContent,
         shots: select('img[src*="assets/shots/"]').map(el => el.src.split('/').pop()),
         dates: select('.policy-date time').map(el => el.dateTime),
         text: document.body.textContent
@@ -88,10 +90,10 @@ async function checkPages(browser, site) {
         for (const description of info.descriptions) {
           assert(description.includes('App Store') && description.includes('Google Play'), url);
         }
-        for (const fact of ['iOS 1.0', 'Android 0.1.7', '42', '70', 'iPadOS 15', 'Android 7.0']) assert(info.text.includes(fact), url);
+        for (const fact of ['iOS 1.0', 'Android 0.1.7', 'Android 0.1.8', '42', '70', 'iPadOS 15', 'Android 7.0']) assert(info.text.includes(fact), url);
         assert.equal(await tab.locator('.preview-note').count(), 0, url);
         const suffix = dir ? '-' + dir.slice(0, -1) : '';
-        const scenes = ['settler', 'colony', 'night', 'lesson', 'autumn', 'winter', 'raid', 'region', 'chronicle'];
+        const scenes = ['pets', 'welcome', 'settler', 'colony', 'night', 'lesson', 'autumn', 'winter', 'raid', 'region', 'chronicle'];
         assert.deepEqual(info.shots, scenes.map(scene => scene + suffix + '.webp'), url);
       } else {
         assert(info.links.some(href => href.startsWith('mailto:wdswmz@gmail.com')), url);
@@ -101,6 +103,10 @@ async function checkPages(browser, site) {
           for (const key of ['path.roof.title', 'path.food.title', 'bar.research', 'ties.title']) {
             assert(info.guide.includes(catalog[key]), url + ' ' + key);
           }
+          for (const key of ['handbook.pets.title', 'settler.follow', 'bar.colony', 'ties.title']) {
+            assert(info.dogs.includes(catalog[key]), url + ' ' + key);
+          }
+          for (const key of ['welcome.back', 'welcome.continue']) assert(info.saves.includes(catalog[key]), url + ' ' + key);
           assert(info.links.includes('https://reportaproblem.apple.com/'), url);
         } else {
           assert.deepEqual(info.dates, ['2026-11-09', '2026-12-20']);

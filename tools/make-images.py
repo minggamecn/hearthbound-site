@@ -1,14 +1,16 @@
-"""Make the Hearthbound site's images from the game's own art and smoke screenshots."""
+"""Make the Hearthbound site's images from the game's own art and screenshots.
+
+Add --shots to refresh the screenshots alone."""
 import sys
 from pathlib import Path
 from PIL import Image
 
 SITE = Path(__file__).resolve().parent.parent
 # The game repository, checked out next to this one (override with the first argument).
-SIMS = Path(sys.argv[1]) if len(sys.argv) > 1 else SITE.parent / "sims"
+PATHS = [arg for arg in sys.argv[1:] if arg != "--shots"]
+SIMS = Path(PATHS[0]) if PATHS else SITE.parent / "sims"
 OUT = SITE / "assets"
 ART = SIMS / "assets/resources/art"
-SMOKE = SIMS / "build/smoke"
 (OUT / "shots").mkdir(parents=True, exist_ok=True)
 (OUT / "settlers").mkdir(exist_ok=True)
 (OUT / "art").mkdir(exist_ok=True)
@@ -26,6 +28,15 @@ def save_webp(img: Image.Image, path: Path, quality: int = 82) -> None:
     print(f"{path.relative_to(OUT)}  {img.size[0]}x{img.size[1]}  {path.stat().st_size // 1024} KB")
 
 
+# Screenshots from tools/season-shots.mjs (1170 x 2532), 600 px wide.
+for lang in ("en", "de", "fr", "es", "pt-br", "ja", "ko", "zh", "zh-hant"):
+    for name in ("pets", "welcome", "settler", "colony", "night", "lesson", "autumn", "winter", "raid", "region", "chronicle"):
+        key = name if lang == "en" else f"{name}-{lang}"
+        img = Image.open(SIMS / "build/site" / f"{key}.png").convert("RGB")
+        save_webp(img.resize((600, round(img.height * 600 / img.width)), Image.LANCZOS), OUT / "shots" / f"{key}.webp", 80)
+if "--shots" in sys.argv:
+    sys.exit()
+
 # Hero: the store feature graphic, at its full size.
 feature = Image.open(SIMS / "store/art/store_feature_graphic.png").convert("RGB")
 print("feature source", feature.size)
@@ -41,27 +52,6 @@ print("icon source", icon.size)
 for size, name in ((512, "icon-512.png"), (180, "apple-touch-icon.png"), (96, "icon-96.png"), (32, "favicon-32.png")):
     icon.resize((size, size), Image.LANCZOS).save(OUT / name, optimize=True)
 save_webp(icon.resize((256, 256), Image.LANCZOS), OUT / "icon-256.webp", 88)
-
-# Screenshots (1170 x 2532 smoke shots), 600 px wide.
-SHOTS = {
-    "colony": "homestead-iphone-390x844-1-rooms.png",
-    "night": "homestead-iphone-390x844-1n-night.png",
-    "raid": "defences-iphone-390x844-2-raid.png",
-}
-for lang in ("en", "de", "fr", "es", "pt-BR", "ja", "ko", "zh", "zh-Hant"):
-    suffix = "" if lang == "en" else f"-{lang.lower()}"
-    for name, scene in (("settler", "3-settler"), ("lesson", "0-card"),
-                        ("region", "8-region"), ("chronicle", "13-chronicle")):
-        SHOTS[name + suffix] = f"{lang}-iphone-390x844-{scene}.png"
-    # Localized map views from tools/season-shots.mjs.
-    for name in ("colony", "night", "raid", "autumn", "winter"):
-        key = name + suffix
-        if key not in SHOTS:
-            SHOTS[key] = SIMS / "build/site" / f"{key}.png"
-for key, file in SHOTS.items():
-    img = Image.open(SMOKE / file).convert("RGB")
-    w = 600
-    save_webp(img.resize((w, round(img.height * w / img.width)), Image.LANCZOS), OUT / "shots" / f"{key}.webp", 80)
 
 # Portraits: the first (content) frame of each sheet.
 for n in ("01", "03", "04", "05", "08", "09", "11", "16", "31", "34", "36", "42"):

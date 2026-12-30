@@ -45,21 +45,21 @@ Everything in `assets/` comes from the game repository:
 - `hero.webp`, `og-image.jpg`: `store/art/store_feature_graphic.png`.
 - `icon-*.png`, `apple-touch-icon.png`, `favicon-32.png`: `store/art/app_icon.png`.
 - `shots/*.webp` contains 600 px wide screenshots with a suffix matching the language
-  directory (no suffix for English). The settler, lesson, region and chronicle views come
-  from `build/smoke/*-iphone-390x844-*.png`, along with the English homestead and raid.
-  `tools/season-shots.mjs` captures the other map views in `build/site/` with the game's
-  web build, store saves and season preview. To refresh a subset of these captures, set
-  `HB_LANGS` to e.g. `fr,zh-Hans` and `HB_SHOTS` to e.g. `colony,night`.
+  directory (no suffix for English). `tools/season-shots.mjs` captures them all to `build/site/`
+  with the game's web build and store saves, using the same village in every language. To refresh
+  some of them, set `HB_LANGS` to e.g. `fr,zh-Hans` and `HB_SHOTS` to e.g. `pets,night`.
 - `settlers/settler-NN.webp`: the first (content) frame of `por_settler_NN`.
 - `art/*.webp`: the `ill_biome_*`, `ill_event_*` and `ill_chronicle_*` banners.
 
-Rebuild them after the art or the screenshots change (needs Pillow; the screenshots come from
-the game's last `npm run smoke`):
+Rebuild them after the art or the game's screens change (needs Pillow):
 
 ```sh
 node tools/season-shots.mjs              # after a web build and tools/store/colony.ts in the game
-python tools/make-images.py            # reads ../sims; or pass the game repository's path
+python tools/make-images.py --shots      # the screenshots only, reads ../sims
+python tools/make-images.py              # everything; pass the game repository's path if it isn't ../sims
 ```
+
+Languages can be captured in parallel by running the first command once per `HB_LANGS` group.
 
 It overwrites `assets/` with the same file names, so the pages pick the new images up.
 
@@ -92,6 +92,10 @@ Check the public versions separately. Apple and Google use different version num
 Compare the listings with `../sims/CHANGELOG.md`, `../sims/store/app-store/` and the game
 data before updating `#updates` in each language. Add any new controls to support and
 refresh the release checks in `tools/check-languages.mjs`.
+
+`#updates` previews Android 0.1.8, which was not on Google Play yet on December 30, 2026. `#newcomers`
+describes the versions in both stores. When 0.1.8 is live, change the `#updates` label from
+"Coming in" to the released version in all nine languages and drop 0.1.7 from `#newcomers`.
 
 ### When the policies change
 
